@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>どっちが安い？</title>
+
+<style>
+  body {
+    font-family: Arial;
+    padding: 20px;
+  }
+  .box {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .cheap {
+    background-color: #c8f7c5; /* 安い方を緑 */
+  }
+</style>
+</head>
+
+<body>
+
+<h2>どっちが安い？計算アプリ</h2>
+
+<div id="item1" class="box">
+  <h3>商品A</h3>
+  グラム：<input type="number" id="g1"><br>
+  金額：<input type="number" id="p1">
+  <p>単価：<span id="r1">-</span> 円/g</p>
+</div>
+
+<div id="item2" class="box">
+  <h3>商品B</h3>
+  グラム：<input type="number" id="g2"><br>
+  金額：<input type="number" id="p2">
+  <p>単価：<span id="r2">-</span> 円/g</p>
+</div>
+
+<button onclick="calc()">比較する</button>
+
+<script>
+function calc() {
+  let g1 = document.getElementById("g1").value;
+  let p1 = document.getElementById("p1").value;
+  let g2 = document.getElementById("g2").value;
+  let p2 = document.getElementById("p2").value;
+
+  let r1 = p1 / g1;
+  let r2 = p2 / g2;
+
+  document.getElementById("r1").innerText = r1.toFixed(2);
+  document.getElementById("r2").innerText = r2.toFixed(2);
+
+  // リセット
+  document.getElementById("item1").classList.remove("cheap");
+  document.getElementById("item2").classList.remove("cheap");
+
+  // 安い方をハイライト
+  if (r1 < r2) {
+    document.getElementById("item1").classList.add("cheap");
+  } else if (r2 < r1) {
+    document.getElementById("item2").classList.add("cheap");
+  }
+}
+</script>
+
+</body>
+</html>
